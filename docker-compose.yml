@@ -1,15 +1,17 @@
 services:
+
   postgres:
     container_name: postgres-sql
     image: postgres
     environment:
-      POSTGRES_USER: username
-      POSTGRES_PASSWORD: password
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: jwt_security
       PGDATA: /data/postgres
     volumes:
       - postgres:/data/postgres
     ports:
-      - "5432:5432"
+      - ${DB_PORT}:5432
     networks:
       - postgres
     restart: unless-stopped
